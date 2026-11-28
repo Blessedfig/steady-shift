@@ -244,7 +244,7 @@
     if (t === 'rn') homeRN(v);
     if (t === 'family') homeFamily(v);
     homeHooks.forEach(f => { try { f(v, t); } catch(e){ console.error(e); } });
-    v.append(tourCard());
+    if (t !== 'family') v.append(tourCard());   // the testing checklist is about homes; families don't see it
   };
 
   function tile(href, ic, b, span, cls){ return h('a',{class:'tile'+(cls?' '+cls:''),href:'#/'+href},h('span',{class:'ic','aria-hidden':'true'},ic),h('b',null,b),h('span',null,span)); }
@@ -671,6 +671,7 @@
 
   // Behavior help
   R.behavior = v => {
+    if (S.tier === 'family' && window.SSFamily && SSFamily.behavior) return SSFamily.behavior(v);
     v.append(head('Behavior help', 'What\'s happening?', 'Ideas that respect the person\'s choices and dignity. Safety first, then calm.'));
     const area = h('div');
     const list = h('div',{class:'grid g2'}, D.BEHAVIORS.map(b => h('button',{class:'tile',type:'button',style:'text-align:left;cursor:pointer;font:inherit',onclick:()=>show(b)},h('b',null,b.name))));
@@ -1596,7 +1597,7 @@
     const month = new Date().toISOString().slice(0,7);
     S.pulse = S.pulse || {};
     if (S.pulse[month] || sessionStorage.getItem('ss-pulse-later')) return null;
-    const q = ['owner','multi'].includes(S.tier) ? 'How much did the app help your homes this month?' : 'How much did the app help on your last shift?';
+    const q = ['owner','multi'].includes(S.tier) ? 'How much did the app help your homes this month?' : S.tier === 'family' ? 'How much did the app help you care for your loved one this week?' : 'How much did the app help on your last shift?';
     const note = h('input',{type:'text',maxlength:'300',placeholder:'One thing to improve (optional, no names)'});
     let pickN = 0;
     const scale = h('div',{class:'chips'}, [1,2,3,4,5].map(n => h('button',{class:'chip',type:'button','aria-pressed':'false','aria-label':n+' of 5',onclick:e=>{pickN=n;[...scale.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.target)));}}, n===1?'1 Not at all':n===5?'5 A lot':String(n))));

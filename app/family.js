@@ -402,7 +402,64 @@
   setInterval(tick, 20000); setTimeout(tick, 1500);
   window.addEventListener('hashchange', () => setTimeout(tick, 300));
 
+  // ---------- hard moments: behavior help written for families, not facilities ----------
+  // Angelika (2026-11-28): behavior help for the family plan should be about family members helping their loved one,
+  // not the manager or facility route. Plain, respectful ideas; the person's choices and dignity come first.
+  const FB = [
+    {id:'bath', name:'Won\'t bathe or shower', first:'It is their body and their choice. Pushing usually makes the next time harder.',
+      try:['Pick the time of day they used to bathe, and keep it the same.','Warm the bathroom first and have towels ready. Cold and feeling exposed are the most common reasons for no.','Offer a choice that is still a yes: "Shower now or after coffee?"','Cover them with a towel and wash one part at a time.','A sponge bath or no-rinse wipes count. Hair can wait for a salon day.','Let the family member they are most comfortable with help.'],
+      avoid:['Arguing about when they last bathed.','Making it a chore or a fight, or rushing.'],
+      when:'Tell the doctor if it is new and sudden, if they seem afraid of water, or if there is pain, a rash or a skin sore.'},
+    {id:'meds', name:'Won\'t take a medicine', first:'Find out why before trying again: hard to swallow, upset stomach, a side effect, or not knowing what it is for.',
+      try:['Wait 15 to 30 minutes and offer it again, calmly.','Say what it is for in plain words: "This one keeps your blood pressure steady."','Ask the pharmacist if it comes as a liquid or smaller pill, or can be taken with food.','Mark it "Said no" in the medicine log so the family knows.'],
+      avoid:['Hiding pills in food or drinks without the doctor\'s OK.','Forcing or tricking. It breaks trust for every dose after.'],
+      when:'Call the pharmacist or doctor if they refuse a medicine two times in a row, or the same day for an important one like insulin or a heart pill.'},
+    {id:'home', name:'Wants to "go home" or leave', first:'"Home" often means a feeling: safe, wanted, useful. Answer the feeling, not the words.',
+      try:['Ask about home: "Tell me about your house. Who was there?"','Offer something to do together: a snack, a walk, folding towels, a photo album.','Late afternoon is often hardest. Turn on lights before dusk and keep it quiet.','Go for a short walk or drive together if it is safe.'],
+      avoid:['Saying "You are home" over and over, or arguing.','Locking doors in a way that traps them in a fire. Use door chimes or alarms instead.'],
+      when:'If they leave and you cannot find them in a few minutes, call 911 right away and give a recent photo. Ask the doctor about sundowning if it happens most days.'},
+    {id:'accuse', name:'Accuses family of stealing or lying', first:'Memory loss can make someone sure a thing was taken when it was misplaced. Do not take it personally.',
+      try:['Say you are sorry it is missing and offer to look together.','Learn their hiding spots (purse, drawers, shoes) and check there first.','Keep a spare of things that go missing a lot (glasses, keys, wallet).','Tell other family so no one is surprised or hurt.'],
+      avoid:['Defending yourself or arguing about who took it.','Correcting them in front of other people.'],
+      when:'Tell the doctor about new suspicion or seeing things that are not there. If money really is going missing, it is worth checking accounts and talking to the ADRC.'},
+    {id:'repeat', name:'Asks the same question again and again', first:'They are not doing it on purpose. Each time feels like the first time to them.',
+      try:['Answer kindly and briefly, the same way each time.','Write the answer on a whiteboard or card ("Lunch with Sara at noon").','Answer the worry behind it: "Don\'t worry, I\'ll be right here."','Change the activity: music, a walk, a snack.'],
+      avoid:['"I already told you."','Long explanations.'],
+      when:'Mention it at the next visit, especially if it is getting worse quickly.'},
+    {id:'eat', name:'Not eating or drinking', first:'Look for a reason: mouth pain, dentures, constipation, feeling full, not liking the food, or too much on the plate.',
+      try:['Small plates, one food at a time, finger foods.','Eat together. People eat more with company.','Offer drinks often: water, juice, soup, popsicles, jello.','Their favorite foods are fine. Something is better than nothing.'],
+      avoid:['Pressuring or bargaining at every bite.'],
+      when:'Call the doctor if they eat almost nothing for a day, drink very little, have dark urine, seem more confused, or lose weight over a few weeks.'},
+    {id:'night', name:'Up at night', first:'Rest matters for both of you. Check for pain, needing the bathroom, or napping a lot in the day.',
+      try:['Daylight and a walk in the morning, fewer long naps.','No caffeine after lunch. A light snack before bed.','The same bedtime routine every night: bathroom, pajamas, music.','Night lights on the path to the bathroom.'],
+      avoid:['Sleep aids from the store without asking the doctor. Many cause falls and confusion in older adults.'],
+      when:'Ask the doctor if it goes on for more than a week, or if you are not sleeping either.'},
+    {id:'angry', name:'Angry, yelling or pushing away', first:'Step back and keep everyone safe. Anger is often fear, pain or feeling rushed.',
+      try:['Give space and lower your voice. Sit down so you are at their eye level.','Name the feeling: "You seem upset. I\'m here."','Try again later or let another family member try.','Look for what set it off (noise, pain, a task, a time of day) and write it in the daily notes.'],
+      avoid:['Holding them or blocking them unless they are in danger.','Arguing, or taking it as about you.'],
+      when:'Call 911 if anyone is hurt or in danger. Call the doctor about new or worse anger, which can come from pain, an infection or a medicine.'},
+    {id:'me', name:'I\'m worn out', first:'Caring for someone you love is hard, and needing a break is normal. Your health matters too.',
+      try:['Share the work: add family to the Family circle and give each person a day or a task.','Ask the ADRC about respite (short breaks) and the caregiver support program.','Keep one thing a week that is only for you.','Talk to your own doctor if you are not sleeping, are crying a lot, or feel hopeless.'],
+      avoid:['Waiting until you are at the breaking point to ask.'],
+      when:'If you ever feel you might hurt yourself or your loved one, call or text 988 (Suicide and Crisis Lifeline) any time.'}
+  ];
+  function behavior(v){
+    v.append(head('Hard moments · caring for '+st().who+' (sample)', 'What\'s happening?', 'Ideas for family caregivers that respect your loved one\'s choices and dignity. Safety first, then calm.'));
+    const area = h('div');
+    v.append(h('div',{class:'grid g2'}, FB.map(b => h('button',{class:'tile',type:'button',style:'text-align:left;cursor:pointer;font:inherit',onclick:()=>show(b)}, h('b',null,b.name)))), area);
+    function show(b){
+      area.textContent = '';
+      const c = card('', h('h2',null,b.name), card('soft', h('b',null,'First: '), b.first),
+        h('h3',null,'Try'), h('ol',{class:'steps'}, b.try.map(x => h('li',null,h('span',null,x)))),
+        h('h3',null,'Avoid'), h('ul',null, b.avoid.map(x => h('li',null,x))),
+        h('p',null, h('b',null,'Get help when: '), b.when),
+        h('div',{class:'row'}, h('a',{class:'btn ghost sm',href:'#/family/notes'},'Write it in the daily notes')),
+        h('p',{class:'foot'},'General ideas, not medical advice. Your loved one\'s doctor knows their situation best.'));
+      area.append(c); c.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }
+
   VIEWS.family = {t:'Caring for family', ic:'👪'};
   if (NAV.family) NAV.family.splice(0, NAV.family.length, 'home', 'family', 'handoff', 'behavior');
-  window.SSFamily = {home, st, doses, tick};
+  window.SSFamily = {home, st, doses, tick, behavior};
 })();
