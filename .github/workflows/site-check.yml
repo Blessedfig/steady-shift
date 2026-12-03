@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: JavaScript syntax
-        run: for f in steady-shift/app/*.js steady-shift/desk/*.js; do node --check "$f"; done
+        run: for f in steady-shift/app/*.js steady-shift/desk/*.js steady-shift/clean/*.js; do node --check "$f"; done
       - name: Install checker
         run: |
           npm init -y >/dev/null
