@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Steady Shift Clean</title>
+<meta name="description" content="Jobs, client homes, trusted hiring, true costs and growth guides for small home cleaning businesses.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1D6AA8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SS Clean">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="clean.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="testbar" role="note"><b>Try-it version.</b> Everything you type is saved on this device only. Sample names are made up. <button class="linkbtn" id="resetBtn" type="button">Start over with sample data</button></div>
+<div id="app">
+  <header class="top">
+    <div class="in">
+      <a class="brand" href="#/home"><span class="mark" aria-hidden="true"></span>Steady Shift <span class="brandsub">Clean</span></a>
+      <label class="switch">View as<select id="tierSel" aria-label="View the app as"></select></label>
+      <label class="switch" id="whoWrap">I am<select id="whoSel" aria-label="Which team member"></select></label>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="side" id="nav" aria-label="App sections"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="shell.js"></script>
+<script src="jobs.js"></script>
+<script src="trust.js"></script>
+<script src="hire.js"></script>
+<script src="money.js"></script>
+<script src="grow.js"></script>
+<script src="sw-register.js"></script>
+</body>
+</html>
