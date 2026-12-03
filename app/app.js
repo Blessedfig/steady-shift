@@ -1154,6 +1154,7 @@
     const ev = syncEvents();
     v.append(h('div',{class:'card calm'}, h('b',null,'What leaves the app'),
       h('p',{class:'small'},'Only the task, the home, the role and a link back. Resident names, resident codes and report details never go into a calendar, a spreadsheet or a chat message. People open the link and sign in to see more.')));
+    if (VIEWS.import && ['manager','owner','multi'].includes(S.tier)) v.append(h('p',{class:'small'},'Switching from another care, rental or scheduling program? ', h('a',{href:'#/import'},'Bring your old records'),' from a spreadsheet export.'));
     const list = h('div',{class:'list'});
     ev.forEach(e => list.append(h('div',{class:'item'},
       h('div',{class:'meta'}, h('span',{class:'chip'},e.kind), h('span',{class:'chip grey'},e.who), h('span',null,fmtDate(e.date)+(e.time?' · '+e.time+' CT':' · all day'))),
