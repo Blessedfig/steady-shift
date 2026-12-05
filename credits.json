@@ -1,0 +1,62 @@
+{
+ "project": "Steady Shift",
+ "who": "Christian",
+ "asOf": "2026-12-03",
+ "from": "2026-11-26",
+ "totals": {
+  "changes": 96,
+  "prs": 93,
+  "sessions": 29,
+  "days": 4,
+  "guidance": 0
+ },
+ "byMonth": [
+  {
+   "m": "2026-11",
+   "changes": 93,
+   "prs": 90,
+   "sessions": 27
+  },
+  {
+   "m": "2026-12",
+   "changes": 3,
+   "prs": 3,
+   "sessions": 2
+  }
+ ],
+ "byArea": [
+  {
+   "t": "The app",
+   "changes": 67
+  },
+  {
+   "t": "Website pages",
+   "changes": 27
+  },
+  {
+   "t": "Desk app",
+   "changes": 17
+  },
+  {
+   "t": "Pictures",
+   "changes": 9
+  },
+  {
+   "t": "Database",
+   "changes": 9
+  },
+  {
+   "t": "Checks",
+   "changes": 6
+  },
+  {
+   "t": "Automation",
+   "changes": 4
+  },
+  {
+   "t": "Data",
+   "changes": 4
+  }
+ ],
+ "guidance": []
+}

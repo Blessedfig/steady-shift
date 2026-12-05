@@ -1,0 +1,18 @@
+{
+  "_about": "Credits settings. \"items\" are Christian's key rules and ideas for this project (themes only: no names, money or private notes): {\"date\":\"YYYY-MM-DD\",\"t\":\"short title\",\"s\":\"one or two sentences\"}. \"areas\" renames top-level folders for the By part chart. The Credits workflow rebuilds credits.html on the next push.",
+  "project": "Steady Shift",
+  "who": "Christian",
+  "areas": {
+    "site pages": "Website pages",
+    "app/": "The app",
+    "desk/": "Desk app",
+    "clean/": "Cleaning app",
+    "supabase/": "Database",
+    "tests/": "Checks",
+    "mobile/": "Phone app",
+    "data/": "Data",
+    "images/": "Pictures",
+    ".github/": "Automation"
+  },
+  "items": []
+}
