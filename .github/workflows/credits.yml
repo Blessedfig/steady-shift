@@ -1,0 +1,38 @@
+# Keeps credits.html and credits.json up to date: counts the changes, pull requests and AI work sessions
+# Christian directed, on every push to the default branch. See .github/credits/build.mjs.
+name: Credits
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: [credits.html, credits.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: credits
+  cancel-in-progress: true
+
+jobs:
+  credits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Count and rebuild the credits page
+        run: node .github/credits/build.mjs
+      - name: Save if anything changed
+        run: |
+          if git diff --quiet -- credits.html credits.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add credits.html credits.json
+          git commit -m "Update credits [skip ci]"
+          git push
